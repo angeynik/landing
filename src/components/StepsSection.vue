@@ -74,7 +74,7 @@ const install = () => openLead({ type: 'install', title: 'Заявка на ус
   font-size: 44px;
   font-weight: 800;
   line-height: 1;
-  color: rgba(255, 255, 255, 0.05);
+  color: var(--fill-2);
 }
 
 .step__icon {

@@ -125,14 +125,14 @@ h3 button {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--fill-2);
   transition: transform 0.25s, background 0.25s, color 0.25s;
 }
 
 .open .plus {
   transform: rotate(45deg);
   background: var(--accent);
-  color: #1a1206;
+  color: var(--on-accent);
 }
 
 .answer {

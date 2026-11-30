@@ -64,7 +64,7 @@ const year = new Date().getFullYear();
   display: grid;
   place-items: center;
   background: var(--accent-grad);
-  color: #1a1206;
+  color: var(--on-accent);
   flex: none;
 }
 

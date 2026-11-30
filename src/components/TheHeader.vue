@@ -3,6 +3,7 @@ import { ref, onMounted, onBeforeUnmount } from 'vue';
 import AppIcon from './AppIcon.vue';
 import { site } from '../config.js';
 import { openLead } from '../store.js';
+import { theme, toggleTheme } from '../composables/useTheme.js';
 
 const scrolled = ref(false);
 const menuOpen = ref(false);
@@ -42,6 +43,14 @@ function cta() {
           <AppIcon name="phone" :size="18" />
           <span>{{ site.phone }}</span>
         </a>
+        <button
+          class="theme-btn"
+          :aria-label="theme === 'light' ? 'Включить тёмную тему' : 'Включить светлую тему'"
+          :title="theme === 'light' ? 'Тёмная тема' : 'Светлая тема'"
+          @click="toggleTheme"
+        >
+          <AppIcon :name="theme === 'light' ? 'moon' : 'sun'" :size="20" />
+        </button>
         <button class="btn btn--primary btn--sm" @click="cta">Консультация</button>
         <button class="burger" :aria-expanded="menuOpen" aria-label="Меню" @click="menuOpen = !menuOpen">
           <AppIcon :name="menuOpen ? 'close' : 'menu'" :size="24" />
@@ -62,7 +71,7 @@ function cta() {
 
 .header.scrolled,
 .header.open {
-  background: rgba(11, 15, 23, 0.82);
+  background: var(--header-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-color: var(--line);
@@ -106,7 +115,7 @@ function cta() {
   display: grid;
   place-items: center;
   background: var(--accent-grad);
-  color: #1a1206;
+  color: var(--on-accent);
 }
 
 .nav {
@@ -146,6 +155,23 @@ function cta() {
   font-size: 15px;
 }
 
+.theme-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.theme-btn:hover {
+  color: var(--accent);
+  border-color: var(--line-3);
+}
+
 .burger {
   display: none;
   width: 44px;
@@ -180,7 +206,7 @@ function cta() {
     flex-direction: column;
     gap: 0;
     padding: 8px 16px 20px;
-    background: rgba(11, 15, 23, 0.97);
+    background: var(--menu-bg);
     border-bottom: 1px solid var(--line);
   }
 

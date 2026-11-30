@@ -217,7 +217,7 @@ const wantThis = () => openLead({
         </div>
 
         <!-- телефон с уведомлениями -->
-        <div class="phone">
+        <div class="phone force-dark">
           <div class="phone__notch" />
           <div class="phone__head">
             <div class="phone__avatar"><AppIcon name="home" :size="18" :stroke="2.2" /></div>
@@ -256,7 +256,7 @@ const wantThis = () => openLead({
 
 .dash {
   padding: 28px;
-  background: linear-gradient(160deg, #182030, #131926);
+  background: var(--card-grad);
 }
 
 .dash__head {
@@ -317,7 +317,7 @@ const wantThis = () => openLead({
   padding: 14px 8px;
   border-radius: 16px;
   border: 1px solid var(--line-2);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--fill);
   font-weight: 700;
   font-size: 15px;
   transition: all 0.2s;
@@ -329,7 +329,7 @@ const wantThis = () => openLead({
 
 .scene.active {
   background: var(--accent-grad);
-  color: #1a1206;
+  color: var(--on-accent);
   border-color: transparent;
   box-shadow: var(--glow);
 }
@@ -365,7 +365,7 @@ const wantThis = () => openLead({
 }
 
 .rooms__tabs button.active {
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--fill-2);
   color: var(--text);
 }
 
@@ -421,7 +421,7 @@ const wantThis = () => openLead({
   height: 32px;
   border-radius: 999px;
   border: 0;
-  background: #2a3345;
+  background: var(--track);
   flex: none;
   transition: background 0.2s;
 }
@@ -452,7 +452,7 @@ const wantThis = () => openLead({
   width: 100%;
   height: 8px;
   border-radius: 8px;
-  background: linear-gradient(90deg, var(--accent) var(--p), #2a3345 var(--p));
+  background: linear-gradient(90deg, var(--accent) var(--p), var(--track) var(--p));
 }
 
 .range:disabled {
@@ -482,7 +482,7 @@ const wantThis = () => openLead({
   display: flex;
   align-items: center;
   gap: 4px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--fill-2);
   border-radius: 12px;
   padding: 4px;
 }
@@ -492,7 +492,7 @@ const wantThis = () => openLead({
   height: 36px;
   border: 0;
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--fill-2);
   font-size: 20px;
   font-weight: 700;
 }
@@ -518,7 +518,7 @@ const wantThis = () => openLead({
   padding: 14px;
   border-radius: 16px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--fill);
   text-align: left;
   color: var(--muted);
   transition: all 0.2s;
@@ -601,7 +601,7 @@ const wantThis = () => openLead({
   height: 38px;
   border-radius: 50%;
   background: var(--accent-grad);
-  color: #1a1206;
+  color: var(--on-accent);
   display: grid;
   place-items: center;
 }
@@ -688,7 +688,7 @@ const wantThis = () => openLead({
   text-align: center;
   padding: 8px 0;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--fill-2);
   font-size: 13px;
   color: var(--cool);
 }

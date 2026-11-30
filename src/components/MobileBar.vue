@@ -41,7 +41,7 @@ onBeforeUnmount(() => window.removeEventListener('scroll', onScroll));
     display: flex;
     gap: 10px;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(11, 15, 23, 0.92);
+    background: var(--header-bg);
     backdrop-filter: blur(14px);
     border-top: 1px solid var(--line);
   }

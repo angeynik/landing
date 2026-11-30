@@ -108,8 +108,8 @@ const consult = () => openLead({ type: 'consultation', title: 'Бесплатн�
   background:
     radial-gradient(600px 400px at 78% 30%, rgba(255, 150, 60, 0.18), transparent 70%),
     radial-gradient(500px 400px at 10% 80%, rgba(79, 209, 197, 0.1), transparent 70%),
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 56px 56px,
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 56px 56px;
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 56px 56px;
   mask-image: linear-gradient(to bottom, #000 60%, transparent);
 }
 
@@ -128,7 +128,7 @@ const consult = () => openLead({ type: 'consultation', title: 'Бесплатн�
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid var(--line-2);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill);
   font-size: 14px;
   font-weight: 600;
   color: var(--muted);
@@ -189,9 +189,9 @@ h1 {
   position: relative;
   padding: 24px;
   border-radius: 28px;
-  background: linear-gradient(160deg, rgba(30, 38, 54, 0.92), rgba(18, 23, 34, 0.92));
+  background: var(--card-grad);
   border: 1px solid var(--line-2);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: var(--shadow), inset 0 1px 0 var(--fill-2);
   transform: perspective(1400px) rotateY(-8deg) rotateX(3deg);
   animation: float 7s ease-in-out infinite;
 }
@@ -236,7 +236,7 @@ h1 {
 .tile {
   padding: 14px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill);
   border: 1px solid var(--line);
   display: grid;
   gap: 2px;
@@ -269,6 +269,7 @@ h1 {
 
 .cam {
   position: relative;
+  color: #fff;
   height: 130px;
   border-radius: 16px;
   overflow: hidden;
@@ -288,7 +289,7 @@ h1 {
   height: 46%;
   background: #141c28;
   clip-path: polygon(0 35%, 50% 0, 100% 35%, 100% 100%, 0 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px var(--fill-2);
 }
 
 .cam::after {
@@ -306,7 +307,7 @@ h1 {
 .cam__scan {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 3px);
 }
 
 .cam__live {
@@ -375,7 +376,7 @@ h1 {
   align-items: center;
   padding: 14px 16px;
   border-radius: 18px;
-  background: rgba(22, 28, 40, 0.96);
+  background: var(--surface);
   border: 1px solid var(--line-2);
   box-shadow: var(--shadow);
   backdrop-filter: blur(10px);

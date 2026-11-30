@@ -74,7 +74,7 @@ const items = [
   display: grid;
   place-items: center;
   background: rgba(255, 93, 108, 0.1);
-  color: #ff8a95;
+  color: var(--danger);
   margin-bottom: 20px;
 }
 

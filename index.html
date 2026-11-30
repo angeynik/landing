@@ -9,6 +9,18 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Умный дом под ключ — MyHome" />
     <meta property="og:description" content="Свет, климат, камеры и замок в одном приложении. Работает без интернета. Рассчитайте стоимость за 1 минуту." />
+    <script>
+      // Тема до загрузки приложения: 9:00–20:00 светлая, иначе тёмная (часы — как в src/utils/theme.js).
+      (function () {
+        var t;
+        try { t = sessionStorage.getItem('myhome_theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          var h = new Date().getHours();
+          t = h >= 9 && h < 20 ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

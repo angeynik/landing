@@ -180,7 +180,7 @@ textarea {
   padding: 15px 16px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line-2);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--fill);
   font-size: 17px;
   transition: border-color 0.2s, background 0.2s;
   resize: vertical;
@@ -227,7 +227,7 @@ textarea:focus {
 }
 
 .chip:hover {
-  border-color: rgba(255, 255, 255, 0.3);
+  border-color: var(--line-3);
 }
 
 .chip.active {
@@ -273,7 +273,7 @@ textarea:focus {
   width: 18px;
   height: 18px;
   border: 2px solid rgba(0, 0, 0, 0.25);
-  border-top-color: #1a1206;
+  border-top-color: var(--on-accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }

@@ -72,7 +72,7 @@ const pillars = [
   display: grid;
   place-items: center;
   background: var(--accent-grad);
-  color: #1a1206;
+  color: var(--on-accent);
   box-shadow: var(--glow);
 }
 
@@ -138,7 +138,7 @@ const pillars = [
 }
 
 .no svg {
-  color: #6b4a50;
+  color: var(--dim);
   flex: none;
 }
 

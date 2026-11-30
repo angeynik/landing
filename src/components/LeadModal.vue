@@ -70,7 +70,7 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
   padding: 16px;
-  background: rgba(5, 8, 13, 0.75);
+  background: var(--overlay);
   backdrop-filter: blur(6px);
   overflow-y: auto;
 }
@@ -81,7 +81,7 @@ onBeforeUnmount(() => {
   max-width: 480px;
   padding: 36px 32px 30px;
   border-radius: 26px;
-  background: linear-gradient(160deg, #1c2434, #141a27);
+  background: var(--card-grad);
   border: 1px solid var(--line-2);
   box-shadow: var(--shadow);
 }
@@ -94,13 +94,13 @@ onBeforeUnmount(() => {
   height: 40px;
   border-radius: 12px;
   border: 0;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--fill-2);
   display: grid;
   place-items: center;
 }
 
 .close:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--fill-3);
 }
 
 h2 {

@@ -99,7 +99,7 @@ import { site } from '../config.js';
 
 .contact:hover {
   border-color: rgba(255, 181, 71, 0.45);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--fill);
 }
 
 .contact small {
@@ -129,7 +129,7 @@ import { site } from '../config.js';
 
 .form {
   padding: 34px;
-  background: linear-gradient(160deg, #1b2333, #151b28);
+  background: var(--card-grad);
   border-color: var(--line-2);
   box-shadow: var(--shadow);
 }

@@ -201,7 +201,7 @@ const quizPayload = computed(() => ({ quiz: { ...answers, features: [...answers.
 
 .quiz {
   padding: 32px;
-  background: linear-gradient(160deg, #1a2232, #141a26);
+  background: var(--card-grad);
   border-color: var(--line-2);
   box-shadow: var(--shadow);
   min-height: 520px;
@@ -221,7 +221,7 @@ const quizPayload = computed(() => ({ quiz: { ...answers, features: [...answers.
 .bar {
   height: 6px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--fill-2);
   overflow: hidden;
   margin-bottom: 28px;
 }
@@ -266,7 +266,7 @@ h3 {
   padding: 18px;
   border-radius: 16px;
   border: 1px solid var(--line-2);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--fill);
   text-align: left;
   font-weight: 700;
   font-size: 16px;
@@ -356,7 +356,7 @@ h3 {
   width: 100%;
   height: 10px;
   border-radius: 10px;
-  background: linear-gradient(90deg, var(--accent) var(--p), #2a3345 var(--p));
+  background: linear-gradient(90deg, var(--accent) var(--p), var(--track) var(--p));
 }
 
 .range::-webkit-slider-thumb {
