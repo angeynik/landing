@@ -16,7 +16,8 @@ npm run build             # сборка в dist/
 npm start                 # http://localhost:3100
 ```
 
-Разработка: в одном терминале `npm run dev:api` (сервер заявок), в другом `npm run dev` (Vite, проксирует `/api`).
+Разработка: `npm run serve` — сайт с горячей перезагрузкой и приём заявок в `data/leads.jsonl`
+(просмотр: `/api/leads?token=dev`, если `LANDING_ADMIN_TOKEN` не задан).
 
 Тесты: `npm test` (телефон, проверка заявок, API, статика).
 

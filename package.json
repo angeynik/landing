@@ -5,13 +5,15 @@
   "type": "module",
   "description": "Лендинг умного дома MyHome: презентация системы и приём заявок",
   "scripts": {
+    "serve": "vite",
     "dev": "vite",
-    "dev:api": "node --watch server/index.js",
     "build": "vite build",
     "start": "node server/index.js",
     "test": "node --test \"tests/**/*.test.js\""
   },
-  "engines": { "node": ">=20.19" },
+  "engines": {
+    "node": ">=20.19"
+  },
   "dependencies": {
     "vue": "^3.5.46"
   },
