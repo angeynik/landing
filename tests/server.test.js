@@ -78,6 +78,13 @@ test('POST /api/leads сохраняет заявку и уведомляет', 
   assert.equal(notified[0].phone, '+375291234567');
 });
 
+test('validateLead: пакет сохраняется и обрезается', () => {
+  assert.equal(validateLead({ ...good, package: 'Комфорт' }).lead.package, 'Комфорт');
+  assert.equal(validateLead({ ...good, package: 'x'.repeat(100) }).lead.package.length, 40);
+  assert.equal('package' in validateLead(good).lead, false);
+  assert.ok(leadToTelegram({ type: 'install', phone: '+1', contact: 'call', package: 'Максимум' }).includes('📦 Пакет: Максимум'));
+});
+
 test('POST /api/leads: невалидные данные → 422', async () => {
   const res = await post({ phone: '1', consent: true });
   assert.equal(res.status, 422);

@@ -49,6 +49,7 @@ export function validateLead(body) {
     name: str(body.name, 80),
     phone: '+' + phoneDigits(body.phone),
     contact,
+    package: str(body.package, 40),
     comment: str(body.comment, 1000),
     quiz: cleanQuiz(body.quiz),
     utm: cleanUtm(body.utm),

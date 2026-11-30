@@ -20,12 +20,13 @@ export function leadToTelegram(lead) {
     if (q.stage) lines.push(`🔧 Стадия: ${esc(q.stage)}`);
     if (q.features?.length) lines.push(`✅ Интересует: ${esc(q.features.join(', '))}`);
   }
+  if (lead.package) lines.push(`📦 Пакет: ${esc(lead.package)}`);
   if (lead.comment) lines.push(`📝 ${esc(lead.comment)}`);
   if (lead.utm) lines.push(`📈 ${esc(Object.entries(lead.utm).map(([k, v]) => `${k}=${v}`).join(' '))}`);
   return lines.join('\n');
 }
 
-const CSV_COLUMNS = ['createdAt', 'type', 'name', 'phone', 'contact', 'objectType', 'area', 'stage', 'features',
+const CSV_COLUMNS = ['createdAt', 'type', 'name', 'phone', 'contact', 'package', 'objectType', 'area', 'stage', 'features',
   'comment', 'utm_source', 'utm_medium', 'utm_campaign', 'page', 'ip'];
 
 function csvCell(v) {

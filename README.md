@@ -36,7 +36,9 @@ npm start                 # http://localhost:3100
 - Telegram: `LANDING_TG_TOKEN` (токен бота от @BotFather) и `LANDING_TG_CHAT_ID` (ваш чат или группа менеджеров).
 - Защита от спама: скрытое поле-ловушка и не больше 5 заявок с одного IP за 10 минут.
 
-Цели аналитики (если подключены Метрика или gtag): `lead`, `quiz_start`, `demo_interaction`, `exit_intent`.
+Цели аналитики (если подключены Метрика или gtag): `lead`, `quiz_start`, `demo_interaction`, `exit_intent`, `package_click`.
+
+Пакеты «Старт», «Комфорт», «Максимум» (состав и цены) — в `src/config.js`, массив `packages`.
 
 ## Размещение за nginx
 

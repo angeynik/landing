@@ -54,6 +54,7 @@ onBeforeUnmount(() => {
             :key="openCount"
             :type="leadModal.type"
             :source="leadModal.source"
+            :extra="leadModal.extra"
             :submit-label="leadModal.type === 'install' ? 'Оставить заявку' : leadModal.type === 'callback' ? 'Жду звонка' : 'Получить консультацию'"
           />
         </div>

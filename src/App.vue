@@ -6,6 +6,7 @@ import DemoSection from './components/DemoSection.vue';
 import FeaturesSection from './components/FeaturesSection.vue';
 import DaySection from './components/DaySection.vue';
 import CompareSection from './components/CompareSection.vue';
+import PackagesSection from './components/PackagesSection.vue';
 import StepsSection from './components/StepsSection.vue';
 import QuizSection from './components/QuizSection.vue';
 import FaqSection from './components/FaqSection.vue';
@@ -25,6 +26,7 @@ import ExitIntent from './components/ExitIntent.vue';
     <FeaturesSection />
     <DaySection />
     <CompareSection />
+    <PackagesSection />
     <StepsSection />
     <QuizSection />
     <FaqSection />

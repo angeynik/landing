@@ -12,7 +12,7 @@ const links = [
   { href: '#features', label: 'Возможности' },
   { href: '#compare', label: 'Почему мы' },
   { href: '#steps', label: 'Как работаем' },
-  { href: '#quiz', label: 'Стоимость' },
+  { href: '#packages', label: 'Пакеты' },
   { href: '#faq', label: 'Вопросы' },
 ];
 
