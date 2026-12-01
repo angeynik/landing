@@ -10,9 +10,9 @@ const menuOpen = ref(false);
 const links = [
   { href: '#demo', label: 'Демо' },
   { href: '#features', label: 'Возможности' },
+  { href: '#packages', label: 'Пакеты' },
   { href: '#compare', label: 'Почему мы' },
   { href: '#steps', label: 'Как работаем' },
-  { href: '#packages', label: 'Пакеты' },
   { href: '#faq', label: 'Вопросы' },
 ];
 

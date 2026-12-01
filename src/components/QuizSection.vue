@@ -86,12 +86,15 @@ const quizPayload = computed(() => ({ quiz: { ...answers, features: [...answers.
   <section id="quiz" class="section">
     <div class="container quiz-wrap">
       <div v-reveal class="intro">
-        <div class="eyebrow">Расчёт стоимости</div>
-        <h2 class="h2">Узнайте, сколько стоит умный дом <span class="grad-text">именно для вас</span></h2>
-        <p class="lead">Ответьте на 4 вопроса — это займёт меньше минуты. Инженер подготовит предварительную смету и предложит оптимальную комплектацию.</p>
+        <div class="eyebrow">Подберём за вас</div>
+        <h2 class="h2">Не хотите разбираться <span class="grad-text">в устройствах?</span></h2>
+        <p class="lead">
+          Ответьте на 4 вопроса — меньше минуты. Инженер подберёт комплектацию под ваш объект и перезвонит с расчётом.
+          Хотите собрать сами и сразу увидеть цену — <a class="conf-link" href="/configurator/">откройте конфигуратор</a>.
+        </p>
         <ul class="gets">
+          <li><AppIcon name="user" :size="22" />Инженер сам подберёт пакет и устройства</li>
           <li><AppIcon name="clipboard" :size="22" />Предварительная смета под ваш объект</li>
-          <li><AppIcon name="layers" :size="22" />2–3 варианта комплектации: от базовой до максимальной</li>
           <li><AppIcon name="chat" :size="22" />Ответы на вопросы без навязчивых продаж</li>
         </ul>
       </div>
@@ -409,6 +412,13 @@ h3 {
   margin-top: 10px;
   color: var(--dim);
   font-size: 14px;
+}
+
+.conf-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .to-conf {

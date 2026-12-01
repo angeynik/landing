@@ -5,6 +5,7 @@ import { packageBase } from '../config.js';
 import { openLead } from '../store.js';
 import { trackGoal } from '../composables/useLead.js';
 import { formatMoney } from '../configurator/money.js';
+import { loadCatalog } from '../composables/useCatalog.js';
 
 // Пакеты и цены «от» — из каталога конфигуратора (data/configurator.json), как и в самом конфигураторе.
 const packages = ref([]);
@@ -13,11 +14,9 @@ const failed = ref(false);
 
 onMounted(async () => {
   try {
-    const res = await fetch('/api/configurator');
-    const data = await res.json();
-    if (!data.ok) throw new Error();
-    packages.value = data.catalog.packages;
-    currency.value = data.catalog.currency.base;
+    const catalog = await loadCatalog();
+    packages.value = catalog.packages;
+    currency.value = catalog.currency.base;
   } catch {
     failed.value = true;
   }

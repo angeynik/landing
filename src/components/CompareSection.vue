@@ -10,12 +10,6 @@ const rows = [
   { q: 'Управление', us: 'Приложение + Telegram для всей семьи с правами доступа', them: 'Отдельное приложение на каждый бренд' },
   { q: 'Поддержка', us: 'Локальный инженер, выезд на объект', them: 'Чат-бот и форум' },
 ];
-
-const pillars = [
-  { icon: 'wifiOff', title: 'Автономность', text: 'Пропал интернет — свет, отопление, датчики и сценарии продолжают работать.' },
-  { icon: 'shield', title: 'Приватность', text: 'Камеры и данные не уходят в чужие облака. Доступ — только у тех, кому вы разрешили.' },
-  { icon: 'wallet', title: 'Честная цена', text: 'Платите один раз за оборудование и монтаж. Никаких ежемесячных подписок.' },
-];
 </script>
 
 <template>
@@ -25,14 +19,6 @@ const pillars = [
         <div class="eyebrow">Почему MyHome</div>
         <h2 class="h2">Не очередная «умная розетка», а&nbsp;инженерная система</h2>
         <p class="lead">Сравните с готовыми наборами «из коробки», которые продают в магазинах электроники.</p>
-      </div>
-
-      <div class="pillars">
-        <div v-for="(p, i) in pillars" :key="p.title" v-reveal="i * 80" class="pillar">
-          <div class="pillar__icon"><AppIcon :name="p.icon" :size="28" /></div>
-          <h3>{{ p.title }}</h3>
-          <p>{{ p.text }}</p>
-        </div>
       </div>
 
       <div v-reveal class="table card" role="table" aria-label="Сравнение">
@@ -52,41 +38,6 @@ const pillars = [
 </template>
 
 <style scoped>
-.pillars {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin-bottom: 48px;
-}
-
-.pillar {
-  text-align: center;
-  padding: 10px 16px;
-}
-
-.pillar__icon {
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 18px;
-  border-radius: 20px;
-  display: grid;
-  place-items: center;
-  background: var(--accent-grad);
-  color: var(--on-accent);
-  box-shadow: var(--glow);
-}
-
-.pillar h3 {
-  font-size: 22px;
-  margin: 0 0 8px;
-}
-
-.pillar p {
-  margin: 0 auto;
-  color: var(--muted);
-  max-width: 320px;
-}
-
 .table {
   overflow: hidden;
 }
@@ -143,11 +94,6 @@ const pillars = [
 }
 
 @media (max-width: 860px) {
-  .pillars {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
   .th {
     display: none;
   }

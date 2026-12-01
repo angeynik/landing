@@ -4,7 +4,6 @@ import HeroSection from './components/HeroSection.vue';
 import PainsSection from './components/PainsSection.vue';
 import DemoSection from './components/DemoSection.vue';
 import FeaturesSection from './components/FeaturesSection.vue';
-import DaySection from './components/DaySection.vue';
 import CompareSection from './components/CompareSection.vue';
 import PackagesSection from './components/PackagesSection.vue';
 import StepsSection from './components/StepsSection.vue';
@@ -24,9 +23,8 @@ import ExitIntent from './components/ExitIntent.vue';
     <PainsSection />
     <DemoSection />
     <FeaturesSection />
-    <DaySection />
-    <CompareSection />
     <PackagesSection />
+    <CompareSection />
     <StepsSection />
     <QuizSection />
     <FaqSection />
