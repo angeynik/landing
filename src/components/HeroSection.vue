@@ -36,8 +36,8 @@ const consult = () => openLead({ type: 'consultation', title: 'Бесплатн�
         </p>
 
         <div class="hero__cta">
-          <a href="#quiz" class="btn btn--primary btn--lg">
-            Рассчитать стоимость за 1 минуту
+          <a href="/configurator/" class="btn btn--primary btn--lg">
+            Рассчитать стоимость
             <AppIcon name="arrow" :size="20" :stroke="2.2" />
           </a>
           <button class="btn btn--ghost btn--lg" @click="consult">Бесплатная консультация</button>

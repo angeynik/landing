@@ -5,17 +5,18 @@ import { openLead } from '../store.js';
 import { trackGoal } from '../composables/useLead.js';
 
 // Упрощённая модель дома для демонстрации — в реальной системе это данные с контроллеров.
+// Показываем функции пакетов Базовый и Оптима: отопление, кондиционер (ИК), замок, охрана, камера, протечка.
 const rooms = reactive([
-  { id: 'living', name: 'Гостиная', light: true, level: 80, temp: 22 },
-  { id: 'kitchen', name: 'Кухня', light: true, level: 100, temp: 22 },
-  { id: 'bedroom', name: 'Спальня', light: false, level: 40, temp: 20 },
-  { id: 'kids', name: 'Детская', light: false, level: 60, temp: 21 },
+  { id: 'living', name: 'Гостиная', ac: true, temp: 22 },
+  { id: 'kitchen', name: 'Кухня', ac: false, temp: 22 },
+  { id: 'bedroom', name: 'Спальня', ac: false, temp: 20 },
+  { id: 'kids', name: 'Детская', ac: false, temp: 21 },
 ]);
-const home = reactive({ locked: false, guard: false, valveOpen: true, leak: false, blinds: true });
+const home = reactive({ locked: false, guard: false, valveOpen: true, leak: false });
 const activeRoom = ref('living');
 const room = computed(() => rooms.find((r) => r.id === activeRoom.value));
-const lightsOn = computed(() => rooms.filter((r) => r.light).length);
-const power = computed(() => (rooms.reduce((s, r) => s + (r.light ? r.level * 0.6 : 0), 0) + 450).toFixed(0));
+const acOn = computed(() => rooms.filter((r) => r.ac).length);
+const avgTemp = computed(() => (rooms.reduce((s, r) => s + r.temp, 0) / rooms.length).toFixed(1));
 const activeScene = ref('');
 const interactions = ref(0);
 
@@ -24,8 +25,8 @@ let feedId = 1;
 function now() {
   return new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
 }
-function push(text, icon = 'bell', tone = 'ok') {
-  feed.value.unshift({ id: feedId++, icon, text, tone, time: now() });
+function push(text, icon = 'bell', tone = 'ok', photo = false) {
+  feed.value.unshift({ id: feedId++, icon, text, tone, photo, time: now() });
   feed.value = feed.value.slice(0, 4);
 }
 function touch() {
@@ -44,25 +45,22 @@ function runScene(id) {
   touch();
   activeScene.value = id;
   if (id === 'leave') {
-    rooms.forEach((r) => { r.light = false; r.temp = 18; });
-    Object.assign(home, { locked: true, guard: true, blinds: false });
-    push('Сценарий «Ухожу»: свет выключен, дверь заперта, охрана включена, отопление — эконом 18°', 'lock', 'ok');
+    rooms.forEach((r) => { r.ac = false; r.temp = 18; });
+    Object.assign(home, { locked: true, guard: true });
+    push('Сценарий «Ухожу»: свет и кондиционеры выключены, дверь заперта, охрана включена, отопление — эконом 18°', 'lock', 'ok');
   } else if (id === 'home') {
     rooms.forEach((r) => { r.temp = 22; });
-    Object.assign(rooms[0], { light: true, level: 80 });
-    Object.assign(rooms[1], { light: true, level: 100 });
-    Object.assign(home, { locked: false, guard: false, blinds: true });
-    push('С возвращением! Охрана снята, свет в гостиной и на кухне, 22° в комнатах', 'home', 'warm');
+    rooms[0].ac = true;
+    Object.assign(home, { locked: false, guard: false });
+    push('С возвращением! Охрана снята, в гостиной работает кондиционер, во всех комнатах 22°', 'home', 'warm');
   } else if (id === 'night') {
-    rooms.forEach((r) => { r.light = false; r.temp = r.id === 'bedroom' || r.id === 'kids' ? 20 : 19; });
-    Object.assign(home, { locked: true, guard: true, blinds: false });
-    push('Спокойной ночи: шторы закрыты, дверь заперта, охрана периметра включена', 'moon', 'cool');
+    rooms.forEach((r) => { r.ac = false; r.temp = r.id === 'bedroom' || r.id === 'kids' ? 20 : 19; });
+    Object.assign(home, { locked: true, guard: true });
+    push('Спокойной ночи: свет выключен, дверь заперта, охрана включена, в спальнях 20°', 'moon', 'cool');
   } else if (id === 'morning') {
     rooms.forEach((r) => { r.temp = 22; });
-    Object.assign(rooms[1], { light: true, level: 70 });
-    Object.assign(rooms[2], { light: true, level: 30 });
-    Object.assign(home, { guard: false, blinds: true });
-    push('Доброе утро! Шторы открыты, мягкий свет в спальне, ванная прогрета', 'sun', 'warm');
+    Object.assign(home, { guard: false });
+    push('Доброе утро! Охрана снята, комнаты прогреты до 22°, на кухне включён свет', 'sun', 'warm');
   }
 }
 
@@ -84,10 +82,15 @@ function resetLeak() {
 }
 onBeforeUnmount(() => clearTimeout(leakTimer));
 
-function toggleLight(r) {
+function toggleAc(r) {
   touch();
   activeScene.value = '';
-  r.light = !r.light;
+  r.ac = !r.ac;
+  push(`${r.name}: кондиционер ${r.ac ? `включён, охлаждение до ${r.temp}°` : 'выключен'}`, 'fan', r.ac ? 'cool' : 'ok');
+}
+function snapshot() {
+  touch();
+  push('Снимок с камеры «Двор»', 'camera', 'cool', true);
 }
 function toggleLock() {
   touch();
@@ -110,8 +113,8 @@ const wantThis = () => openLead({
         <div class="eyebrow">Попробуйте сами</div>
         <h2 class="h2">Управляйте домом прямо сейчас</h2>
         <p class="lead">
-          Это живая демонстрация. Нажмите на сценарий, включите свет или устройте «протечку» —
-          и посмотрите, как дом реагирует и что приходит вам в Telegram.
+          Это живая демонстрация. Нажмите на сценарий, включите кондиционер, запросите снимок с камеры
+          или устройте «протечку» — и посмотрите, как дом реагирует и что приходит вам в Telegram.
         </p>
       </div>
 
@@ -127,8 +130,8 @@ const wantThis = () => openLead({
               </div>
             </div>
             <div class="dash__stats">
-              <div><small>Свет</small><b>{{ lightsOn }}/{{ rooms.length }}</b></div>
-              <div><small>Мощность</small><b>{{ power }} Вт</b></div>
+              <div><small>Средняя t°</small><b>{{ avgTemp }}°</b></div>
+              <div><small>Кондиционеры</small><b>{{ acOn }}/{{ rooms.length }}</b></div>
             </div>
           </div>
 
@@ -155,34 +158,23 @@ const wantThis = () => openLead({
                 :class="{ active: activeRoom === r.id }"
                 @click="activeRoom = r.id"
               >
-                <span class="dot" :class="{ on: r.light }" />{{ r.name }}
+                <span class="dot" :class="{ on: r.ac }" />{{ r.name }}
               </button>
             </div>
 
             <div class="room">
               <div class="ctrl">
                 <div class="ctrl__label">
-                  <AppIcon name="bulb" :class="{ glow: room.light }" />
-                  <div><b>Освещение</b><small>{{ room.light ? `Яркость ${room.level}%` : 'Выключено' }}</small></div>
+                  <AppIcon name="fan" :class="{ glow: room.ac, spin: room.ac }" />
+                  <div><b>Кондиционер</b><small>{{ room.ac ? `Охлаждение до ${room.temp}° · ИК-модуль` : 'Выключен' }}</small></div>
                 </div>
-                <button class="switch" :class="{ on: room.light }" role="switch" :aria-checked="room.light" :aria-label="`Свет: ${room.name}`" @click="toggleLight(room)" />
+                <button class="switch" :class="{ on: room.ac }" role="switch" :aria-checked="room.ac" :aria-label="`Кондиционер: ${room.name}`" @click="toggleAc(room)" />
               </div>
-              <input
-                v-model.number="room.level"
-                class="range"
-                type="range"
-                min="5"
-                max="100"
-                :disabled="!room.light"
-                :style="{ '--p': room.level + '%' }"
-                aria-label="Яркость"
-                @input="touch(); activeScene = ''"
-              />
 
               <div class="ctrl">
                 <div class="ctrl__label">
                   <AppIcon name="thermo" />
-                  <div><b>Температура</b><small>Поддерживается автоматически</small></div>
+                  <div><b>Отопление</b><small>Терморегулятор держит температуру</small></div>
                 </div>
                 <div class="stepper">
                   <button aria-label="Холоднее" @click="touch(); room.temp = Math.max(16, room.temp - 1)">−</button>
@@ -202,9 +194,9 @@ const wantThis = () => openLead({
               <AppIcon name="shield" />
               <span><b>Охрана</b><small>{{ home.guard ? 'Включена' : 'Снята' }}</small></span>
             </button>
-            <button class="dev" :class="{ ok: home.blinds }" @click="touch(); home.blinds = !home.blinds">
-              <AppIcon name="blinds" />
-              <span><b>Шторы</b><small>{{ home.blinds ? 'Открыты' : 'Закрыты' }}</small></span>
+            <button class="dev ok" @click="snapshot">
+              <AppIcon name="camera" />
+              <span><b>Камера</b><small>Нажмите: снимок в Telegram</small></span>
             </button>
             <button class="dev" :class="{ alarm: home.leak, ok: !home.leak }" @click="home.leak ? resetLeak() : simulateLeak()">
               <AppIcon name="drop" />
@@ -226,7 +218,11 @@ const wantThis = () => openLead({
           <TransitionGroup name="msg" tag="div" class="phone__feed">
             <div v-for="m in feed" :key="m.id" class="msg" :class="'msg--' + m.tone">
               <AppIcon :name="m.icon" :size="18" />
-              <p>{{ m.text }}<small>{{ m.time }}</small></p>
+              <p>
+                {{ m.text }}
+                <span v-if="m.photo" class="msg__photo" aria-hidden="true"><i>LIVE · Двор</i></span>
+                <small>{{ m.time }}</small>
+              </p>
             </div>
           </TransitionGroup>
           <div class="phone__bar">
@@ -446,36 +442,12 @@ const wantThis = () => openLead({
   transform: translateX(24px);
 }
 
-.range {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 8px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, var(--accent) var(--p), var(--track) var(--p));
+.spin {
+  animation: spin 3s linear infinite;
 }
 
-.range:disabled {
-  opacity: 0.35;
-}
-
-.range::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  cursor: pointer;
-}
-
-.range::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border: 0;
-  border-radius: 50%;
-  background: #fff;
-  cursor: pointer;
+@keyframes spin {
+  to { transform: rotate(360deg); }
 }
 
 .stepper {
@@ -641,6 +613,43 @@ const wantThis = () => openLead({
   font-size: 11px;
   color: var(--dim);
   margin-top: 4px;
+}
+
+.msg__photo {
+  position: relative;
+  display: block;
+  height: 110px;
+  margin: 8px 0 2px;
+  border-radius: 10px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.5)),
+    radial-gradient(90px 40px at 70% 80%, #2d3a2c, transparent),
+    linear-gradient(170deg, #2b3a52 0%, #1d2836 55%, #233024 56%, #1a2419 100%);
+}
+
+.msg__photo::before {
+  content: '';
+  position: absolute;
+  left: 22%;
+  bottom: 22%;
+  width: 30%;
+  height: 46%;
+  background: #141c28;
+  clip-path: polygon(0 35%, 50% 0, 100% 35%, 100% 100%, 0 100%);
+}
+
+.msg__photo i {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
 }
 
 .msg--ok svg { color: var(--ok); }
