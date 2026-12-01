@@ -11,6 +11,8 @@ const props = defineProps({
   submitLabel: { type: String, default: 'Получить консультацию' },
   showComment: { type: Boolean, default: false },
   source: { type: String, default: '' },
+  // true — родитель сам показывает экран «спасибо» (получает ответ сервера в событии success)
+  hideSuccess: { type: Boolean, default: false },
 });
 const emit = defineEmits(['success']);
 
@@ -51,7 +53,7 @@ async function submit() {
   if (!isValidPhone(form.phone)) return;
   sending.value = true;
   try {
-    await sendLead({
+    const data = await sendLead({
       type: props.type,
       name: form.name,
       phone: form.phone,
@@ -62,7 +64,7 @@ async function submit() {
       ...props.extra,
     });
     done.value = true;
-    emit('success');
+    emit('success', data);
   } catch (err) {
     serverError.value = err.message;
   } finally {
@@ -73,7 +75,7 @@ async function submit() {
 
 <template>
   <div class="lead-form">
-    <div v-if="done" class="done" role="status">
+    <div v-if="done && !hideSuccess" class="done" role="status">
       <div class="done__icon"><AppIcon name="check" :size="34" :stroke="2.4" /></div>
       <h3>Заявка принята!</h3>
       <p>
@@ -83,7 +85,7 @@ async function submit() {
       </p>
     </div>
 
-    <form v-else novalidate @submit.prevent="submit">
+    <form v-else-if="!done" novalidate @submit.prevent="submit">
       <div class="field">
         <label :for="`n-${uid}`">Как к вам обращаться</label>
         <input :id="`n-${uid}`" v-model="form.name" type="text" autocomplete="name" placeholder="Имя" maxlength="80" />

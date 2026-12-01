@@ -87,6 +87,7 @@ export function computeQuote(catalog, rawConfig, { withCheaper = true } = {}) {
     isFrom: sections.some((s) => s.id === 'custom'),
     cheaper,
     currency: catalog.currency.base,
+    rates: { ...catalog.currency.rates },
     ratesDate: catalog.currency.ratesDate,
   };
 }

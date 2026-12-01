@@ -1,9 +1,10 @@
 // Контакты и тексты предложения — замените на свои перед публикацией.
 export const site = {
-  brand: 'MyHome',
+  brand: 'a78.by',
+  siteUrl: 'https://a78.by',
   tagline: 'умный дом',
-  phone: '+375 (29) 000-00-00',
-  phoneHref: 'tel:+375290000000',
+  phone: '+375 (29) 684-58-00',
+  phoneHref: 'tel:+375296845800',
   telegram: 'https://t.me/your_account',
   email: 'info@example.com',
   city: 'Минск и область',

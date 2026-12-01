@@ -19,6 +19,7 @@ export const state = reactive({
   quoteError: '',
   currency: 'BYN',
   dialog: null, // { title, text, items, confirmLabel, preview: { from, to } | null, onConfirm }
+  sent: null, // { at, telegramLink } — заявка отправлена; ссылка на бота со спецификацией
 });
 
 export const steps = computed(() => {
@@ -48,7 +49,7 @@ export function minPackageForGroup(groupId) {
 // ---------- сохранение ----------
 function save() {
   try {
-    localStorage.setItem(STORAGE, JSON.stringify({ config: state.config, step: state.step, currency: state.currency }));
+    localStorage.setItem(STORAGE, JSON.stringify({ config: state.config, step: state.step, currency: state.currency, sent: state.sent }));
   } catch { /* хранилище недоступно */ }
 }
 
@@ -59,6 +60,7 @@ function restore() {
     state.config = normalizeConfig(state.catalog, raw.config);
     state.step = Number.isInteger(raw.step) ? Math.min(Math.max(raw.step, 0), steps.value.length - 1) : 0;
     if (typeof raw.currency === 'string') state.currency = raw.currency;
+    if (raw.sent && typeof raw.sent === 'object') state.sent = raw.sent;
     return true;
   } catch {
     return false;
@@ -141,7 +143,9 @@ export async function init() {
   if (params.toString()) history.replaceState(null, '', window.location.pathname);
 
   watch(() => state.config, () => { scheduleQuote(); save(); }, { deep: true, immediate: true });
-  watch(() => [state.step, state.currency], save);
+  watch(() => [state.step, state.currency, state.sent], save);
+  // Конфигурацию изменили после отправки — старая спецификация уже не про неё.
+  watch(() => state.config, () => { state.sent = null; }, { deep: true });
   trackGoal('configurator_open');
 }
 

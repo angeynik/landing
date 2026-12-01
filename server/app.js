@@ -1,10 +1,11 @@
 import { readFile, stat } from 'node:fs/promises';
-import { timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual, randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { validateLead } from './validate.js';
 import { createRateLimiter } from './rateLimit.js';
 import { leadsToCsv } from './format.js';
 import { computeQuote, publicQuote, publicCatalog } from './configurator/quote.js';
+import { CURRENCIES } from '../src/configurator/money.js';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -55,7 +56,9 @@ function tokenMatches(given, expected) {
 /**
  * HTTP-обработчик лендинга: API заявок и раздача собранного сайта из distDir.
  */
-export function createApp({ store, catalogStore, distDir, adminToken, notify, trustProxy = false, rateLimiter, log = () => {} }) {
+export function createApp({
+  store, catalogStore, distDir, adminToken, notify, salesBot, buildSpecPdf, trustProxy = false, rateLimiter, log = () => {},
+}) {
   const allow = rateLimiter || createRateLimiter();
   const root = distDir ? path.resolve(distDir) : null;
 
@@ -88,7 +91,13 @@ export function createApp({ store, catalogStore, distDir, adminToken, notify, tr
       if (!catalogStore || !body.config) return send(res, 422, { ok: false, error: 'Нет конфигурации' });
       const quote = computeQuote(await catalogStore.get(), body.config);
       result.lead.package = quote.packageName;
-      result.lead.configurator = { config: quote.config, quote };
+      result.lead.configurator = {
+        config: quote.config,
+        quote,
+        currency: CURRENCIES.includes(body.currency) ? body.currency : quote.currency,
+      };
+      // Код для ссылки на бота: по нему бот найдёт заявку и пришлёт PDF.
+      result.lead.specToken = randomBytes(12).toString('base64url');
     }
 
     const record = await store.add(result.lead, { ip, userAgent: String(req.headers['user-agent'] || '').slice(0, 300) });
@@ -96,7 +105,8 @@ export function createApp({ store, catalogStore, distDir, adminToken, notify, tr
     if (notify) {
       notify(record).catch((err) => log(`уведомление в Telegram не отправлено: ${err.message}`));
     }
-    return send(res, 201, { ok: true, id: record.id });
+    const telegramLink = record.specToken ? salesBot?.link(record.specToken) || null : null;
+    return send(res, 201, { ok: true, id: record.id, ...(telegramLink ? { telegramLink } : {}) });
   }
 
   async function getCatalog(res) {
@@ -123,10 +133,30 @@ export function createApp({ store, catalogStore, distDir, adminToken, notify, tr
     return send(res, 200, { ok: true, quote: publicQuote(computeQuote(catalog, body?.config)) });
   }
 
-  async function getLeads(req, res, url) {
+  function isAdmin(req, url) {
     const auth = String(req.headers.authorization || '');
     const given = auth.startsWith('Bearer ') ? auth.slice(7) : url.searchParams.get('token');
-    if (!tokenMatches(given, adminToken)) return send(res, 401, { ok: false, error: 'Нужен токен' });
+    return tokenMatches(given, adminToken);
+  }
+
+  // PDF спецификации по заявке — для менеджера (например, отправить клиенту в Viber).
+  async function getSpecPdf(req, res, url, id) {
+    if (!isAdmin(req, url)) return send(res, 401, { ok: false, error: 'Нужен токен' });
+    if (!buildSpecPdf) return send(res, 404, { ok: false, error: 'PDF не настроен' });
+    const lead = (await store.list()).find((l) => l.id === id);
+    if (!lead?.configurator?.quote) return send(res, 404, { ok: false, error: 'Нет заявки из конфигуратора с таким id' });
+    const currency = CURRENCIES.includes(url.searchParams.get('currency')) ? url.searchParams.get('currency') : undefined;
+    const pdf = await buildSpecPdf(lead, currency);
+    res.writeHead(200, {
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `inline; filename="spec-${id.slice(0, 8)}.pdf"`,
+      'X-Content-Type-Options': 'nosniff',
+    });
+    return res.end(pdf);
+  }
+
+  async function getLeads(req, res, url) {
+    if (!isAdmin(req, url)) return send(res, 401, { ok: false, error: 'Нужен токен' });
     const leads = await store.list();
     if (url.searchParams.get('format') === 'csv') {
       return send(res, 200, leadsToCsv(leads), {
@@ -178,6 +208,8 @@ export function createApp({ store, catalogStore, distDir, adminToken, notify, tr
         return;
       }
       if (url.pathname === '/api/configurator/quote' && req.method === 'POST') return await postQuote(req, res);
+      const specMatch = url.pathname.match(/^\/api\/leads\/([0-9a-f-]{36})\/spec\.pdf$/);
+      if (specMatch && req.method === 'GET') return await getSpecPdf(req, res, url, specMatch[1]);
       if (url.pathname === '/api/health') return send(res, 200, { ok: true });
       if (req.method === 'GET' || req.method === 'HEAD') return await serveStatic(req, res, url);
       return send(res, 405, 'Method not allowed');
