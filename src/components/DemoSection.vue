@@ -213,7 +213,7 @@ const wantThis = () => openLead({
           <div class="phone__notch" />
           <div class="phone__head">
             <div class="phone__avatar"><AppIcon name="home" :size="18" :stroke="2.2" /></div>
-            <div><b>a78.by бот</b><small>бот · онлайн</small></div>
+            <div><b>A78 бот</b><small>бот · онлайн</small></div>
           </div>
           <TransitionGroup name="msg" tag="div" class="phone__feed">
             <div v-for="m in feed" :key="m.id" class="msg" :class="'msg--' + m.tone">

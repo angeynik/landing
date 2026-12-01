@@ -13,7 +13,7 @@ import { createLeadStore } from '../server/leadStore.js';
 import { createCatalogStore } from '../server/configurator/catalog.js';
 
 const catalog = JSON.parse(readFileSync(new URL('../data/configurator.json', import.meta.url), 'utf8'));
-const site = { brand: 'a78.by', phone: '+375 (29) 684-58-00', siteUrl: 'https://a78.by' };
+const site = { brand: 'A78', phone: '+375 (29) 684-58-00', siteUrl: 'https://a78.by' };
 const quote = computeQuote(catalog, { package: 'optima', devices: { camera: 2, sensor_leak: 3 } });
 
 test('specRows: пересчёт в валюту по курсу из расчёта', () => {

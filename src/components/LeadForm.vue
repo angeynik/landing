@@ -142,8 +142,10 @@ async function submit() {
 
       <p class="note">
         <AppIcon name="shield" :size="16" />
-        Перезвоним за {{ site.responseTime }}. Без спама и навязчивых продаж.
-        Нажимая кнопку, вы соглашаетесь с <a href="/privacy.html" target="_blank">политикой обработки данных</a>.
+        <span>
+          Перезвоним за {{ site.responseTime }}. Без спама и навязчивых продаж.
+          Нажимая кнопку, вы соглашаетесь с <a href="/privacy.html" target="_blank">политикой обработки данных</a>.
+        </span>
       </p>
     </form>
   </div>

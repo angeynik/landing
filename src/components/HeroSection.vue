@@ -85,7 +85,7 @@ const consult = () => openLead({ type: 'consultation', title: 'Бесплатн�
           <div :key="idx" class="note" :class="'note--' + notes[idx].tone">
             <span class="note__icon"><AppIcon :name="notes[idx].icon" :size="20" /></span>
             <div>
-              <small>Telegram · a78.by бот · сейчас</small>
+              <small>Telegram · A78 бот · сейчас</small>
               <p>{{ notes[idx].text }}</p>
             </div>
           </div>

@@ -16,7 +16,7 @@ const rows = [
   <section id="compare" class="section">
     <div class="container">
       <div v-reveal class="section-head section-head--center">
-        <div class="eyebrow">Почему a78.by</div>
+        <div class="eyebrow">Почему A78</div>
         <h2 class="h2">Не очередная «умная розетка», а&nbsp;инженерная система</h2>
         <p class="lead">Сравните с готовыми наборами «из коробки», которые продают в магазинах электроники.</p>
       </div>
@@ -24,7 +24,7 @@ const rows = [
       <div v-reveal class="table card" role="table" aria-label="Сравнение">
         <div class="tr th" role="row">
           <div role="columnheader" />
-          <div role="columnheader" class="us-col"><span class="brand">a78.by</span></div>
+          <div role="columnheader" class="us-col"><span class="brand">A78</span></div>
           <div role="columnheader">Коробочные решения</div>
         </div>
         <div v-for="r in rows" :key="r.q" class="tr" role="row">

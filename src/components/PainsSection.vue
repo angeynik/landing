@@ -39,7 +39,7 @@ const items = [
           <div class="item__icon"><AppIcon :name="it.icon" :size="26" /></div>
           <p class="item__pain">{{ it.pain }}</p>
           <div class="item__fix">
-            <span class="item__tag"><AppIcon name="check" :size="16" :stroke="2.6" />С a78.by</span>
+            <span class="item__tag"><AppIcon name="check" :size="16" :stroke="2.6" />С A78</span>
             <p>{{ it.fix }}</p>
           </div>
         </article>
