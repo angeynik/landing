@@ -4,6 +4,7 @@ import path from 'node:path';
 import { validateLead } from './validate.js';
 import { createRateLimiter } from './rateLimit.js';
 import { leadsToCsv } from './format.js';
+import { computeQuote, publicQuote, publicCatalog } from './configurator/quote.js';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -54,7 +55,7 @@ function tokenMatches(given, expected) {
 /**
  * HTTP-обработчик лендинга: API заявок и раздача собранного сайта из distDir.
  */
-export function createApp({ store, distDir, adminToken, notify, trustProxy = false, rateLimiter, log = () => {} }) {
+export function createApp({ store, catalogStore, distDir, adminToken, notify, trustProxy = false, rateLimiter, log = () => {} }) {
   const allow = rateLimiter || createRateLimiter();
   const root = distDir ? path.resolve(distDir) : null;
 
@@ -82,12 +83,44 @@ export function createApp({ store, distDir, adminToken, notify, trustProxy = fal
     if (result.spam) return send(res, 200, { ok: true });
     if (!allow(ip)) return send(res, 429, { ok: false, error: 'Слишком много заявок. Позвоните нам или попробуйте позже' });
 
+    // Заявка из конфигуратора: сервер сам пересчитывает стоимость по своему каталогу.
+    if (result.lead.type === 'configurator') {
+      if (!catalogStore || !body.config) return send(res, 422, { ok: false, error: 'Нет конфигурации' });
+      const quote = computeQuote(await catalogStore.get(), body.config);
+      result.lead.package = quote.packageName;
+      result.lead.configurator = { config: quote.config, quote };
+    }
+
     const record = await store.add(result.lead, { ip, userAgent: String(req.headers['user-agent'] || '').slice(0, 300) });
     log(`заявка ${record.id} (${record.type})`);
     if (notify) {
       notify(record).catch((err) => log(`уведомление в Telegram не отправлено: ${err.message}`));
     }
     return send(res, 201, { ok: true, id: record.id });
+  }
+
+  async function getCatalog(res) {
+    if (!catalogStore) return send(res, 404, { ok: false, error: 'Конфигуратор не настроен' });
+    let catalog;
+    try {
+      catalog = await catalogStore.get();
+    } catch (err) {
+      log(err.message);
+      return send(res, 503, { ok: false, error: 'Конфигуратор временно недоступен' });
+    }
+    return catalog;
+  }
+
+  async function postQuote(req, res) {
+    let body;
+    try {
+      body = await readJson(req);
+    } catch (err) {
+      return send(res, err.status || 400, { ok: false, error: 'Некорректный запрос' });
+    }
+    const catalog = await getCatalog(res);
+    if (!catalog || res.headersSent) return;
+    return send(res, 200, { ok: true, quote: publicQuote(computeQuote(catalog, body?.config)) });
   }
 
   async function getLeads(req, res, url) {
@@ -139,6 +172,12 @@ export function createApp({ store, distDir, adminToken, notify, trustProxy = fal
         if (req.method === 'GET') return await getLeads(req, res, url);
         return send(res, 405, { ok: false, error: 'Метод не поддерживается' }, { Allow: 'GET, POST' });
       }
+      if (url.pathname === '/api/configurator' && req.method === 'GET') {
+        const catalog = await getCatalog(res);
+        if (catalog && !res.headersSent) return send(res, 200, { ok: true, catalog: publicCatalog(catalog) }, { 'Cache-Control': 'no-cache' });
+        return;
+      }
+      if (url.pathname === '/api/configurator/quote' && req.method === 'POST') return await postQuote(req, res);
       if (url.pathname === '/api/health') return send(res, 200, { ok: true });
       if (req.method === 'GET' || req.method === 'HEAD') return await serveStatic(req, res, url);
       return send(res, 405, 'Method not allowed');

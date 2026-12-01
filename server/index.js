@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createApp } from './app.js';
 import { createLeadStore } from './leadStore.js';
 import { createTelegramNotifier } from './telegram.js';
+import { createCatalogStore } from './configurator/catalog.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(here, '..');
@@ -22,6 +23,7 @@ if (!notify) log('Telegram не настроен — заявки только �
 
 const app = createApp({
   store: createLeadStore(dataDir),
+  catalogStore: createCatalogStore(path.resolve(projectRoot, env.LANDING_CATALOG || 'data/configurator.json'), log),
   distDir: path.join(projectRoot, 'dist'),
   adminToken: env.LANDING_ADMIN_TOKEN,
   notify,

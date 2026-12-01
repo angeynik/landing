@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "_todo": "ВСЕ ЦЕНЫ И КУРСЫ УСЛОВНЫЕ — заполнить. Поле \"todo\": true у позиции означает, что цена не проверена; уберите его после ввода реальной цены. Проверка: npm run check-catalog",
+
+  "currency": {
+    "base": "BYN",
+    "rates": { "USD": 0.3, "EUR": 0.28, "RUB": 27.5 },
+    "ratesDate": "2026-12-01",
+    "todo": true
+  },
+
+  "packages": [
+    {
+      "id": "base", "name": "Базовый", "level": 1,
+      "tagline": "Контроль и безопасность",
+      "forWhom": "Квартира",
+      "highlights": [
+        "До 16 датчиков: движение, двери, протечки, дым, температура",
+        "До 12 выключателей и реле",
+        "До 4 терморегуляторов",
+        "Контроль доступа по датчику двери",
+        "Уведомления в приложение и Telegram",
+        "Управление через веб-приложение"
+      ]
+    },
+    {
+      "id": "optima", "name": "Оптима", "level": 2, "popular": true,
+      "tagline": "Управление домом откуда угодно",
+      "forWhom": "Большая квартира или дом",
+      "highlights": [
+        "Всё из пакета «Базовый»",
+        "До 32 датчиков и 24 выключателей",
+        "До 8 терморегуляторов",
+        "До 4 камер со снимками в Telegram",
+        "ТВ и кондиционер: до 4 ИК-модулей",
+        "Замок и автоперекрытие воды (до 2 кранов)",
+        "Управление через Telegram"
+      ]
+    },
+    {
+      "id": "maxi", "name": "Макси", "level": 3,
+      "tagline": "Полная автоматизация и аналитика",
+      "forWhom": "Частный дом, коттедж",
+      "highlights": [
+        "Всё из пакета «Оптима»",
+        "До 64 датчиков и 36 выключателей",
+        "До 12 терморегуляторов, 8 камер, 8 ИК-модулей",
+        "До 3 замков и 6 кранов",
+        "Аналитика температур, уведомлений и энергии",
+        "Голосовое управление и HMI-экран"
+      ]
+    },
+    {
+      "id": "individual", "name": "Индивидуальный", "level": 4, "unlimited": true,
+      "tagline": "Без ограничений, под ваш проект",
+      "forWhom": "Большой дом, коммерческий объект",
+      "highlights": [
+        "Всё из пакета «Макси»",
+        "Любое количество устройств",
+        "Шторы и жалюзи с электроприводом",
+        "Свои устройства и функции под задачу",
+        "Расчёт инженером по вашему проекту"
+      ]
+    }
+  ],
+
+  "levels": {
+    "1": [
+      { "name": "Управляющий ПК, уровень 1", "price": 400, "todo": true },
+      { "name": "ИБП, уровень 1", "price": 250, "todo": true },
+      { "name": "Zigbee-адаптер, уровень 1", "price": 90, "todo": true },
+      { "name": "Накопитель данных, базовый", "price": 120, "todo": true }
+    ],
+    "2": [
+      { "name": "Управляющий ПК, уровень 2", "price": 700, "todo": true },
+      { "name": "ИБП, уровень 2", "price": 400, "todo": true },
+      { "name": "Zigbee-адаптер, уровень 2", "price": 120, "todo": true },
+      { "name": "Накопитель данных, уровень 2", "price": 200, "todo": true }
+    ],
+    "3": [
+      { "name": "Управляющий ПК, уровень 3", "price": 1200, "todo": true },
+      { "name": "ИБП, уровень 3", "price": 650, "todo": true },
+      { "name": "Zigbee-адаптер, уровень 3", "price": 160, "todo": true },
+      { "name": "Накопитель данных, уровень 3", "price": 350, "todo": true }
+    ],
+    "4": [
+      { "name": "Управляющий ПК, уровень 4", "price": 1800, "todo": true },
+      { "name": "ИБП, уровень 4", "price": 900, "todo": true },
+      { "name": "Zigbee-адаптер, уровень 4", "price": 220, "todo": true },
+      { "name": "Накопитель данных, уровень 4", "price": 600, "todo": true }
+    ]
+  },
+
+  "groups": [
+    { "id": "sensors", "name": "Датчики", "limits": { "base": 16, "optima": 32, "maxi": 64 } },
+    { "id": "switches", "name": "Выключатели и реле", "limits": { "base": 12, "optima": 24, "maxi": 36 } },
+    { "id": "thermostats", "name": "Терморегуляторы", "limits": { "base": 4, "optima": 8, "maxi": 12 } },
+    { "id": "ir", "name": "ИК-модули", "limits": { "optima": 4, "maxi": 8 } },
+    { "id": "cameras", "name": "Видеокамеры", "limits": { "optima": 4, "maxi": 8 } },
+    { "id": "locks", "name": "Замки", "limits": { "optima": 1, "maxi": 3 } },
+    { "id": "valves", "name": "Краны с электроприводом", "limits": { "optima": 2, "maxi": 6 } },
+    { "id": "energy", "name": "Счётчики электроэнергии", "limits": { "maxi": 2 } },
+    { "id": "voice", "name": "Голосовые ассистенты", "limits": { "maxi": 1 } },
+    { "id": "hmi", "name": "HMI-экраны", "limits": { "maxi": 1 } },
+    { "id": "curtains", "name": "Приводы штор", "limits": {} }
+  ],
+
+  "steps": [
+    { "id": "security", "title": "Безопасность", "icon": "shield",
+      "intro": "Датчики сообщат о незакрытой двери, движении в пустом доме, протечке или дыме — сразу в Telegram." },
+    { "id": "climate", "title": "Климат и мультимедиа", "icon": "thermo",
+      "intro": "Своя температура в каждой комнате, кондиционер и телевизор — с телефона и по расписанию." },
+    { "id": "light", "title": "Свет и устройства", "icon": "bulb",
+      "intro": "Свет и розетки по расписанию, по датчикам и одной кнопкой «Выключить всё»." },
+    { "id": "video", "title": "Видеонаблюдение", "icon": "camera",
+      "intro": "Камеры у входа и на участке: снимки событий в приложении и в Telegram." },
+    { "id": "extra", "title": "Энергия и управление", "icon": "bolt",
+      "intro": "Учёт электроэнергии, голосовое управление, настенный экран и приводы штор." }
+  ],
+
+  "devices": [
+    { "id": "sensor_door", "group": "sensors", "step": "security", "icon": "door", "name": "Датчик открытия/закрытия",
+      "benefit": "Двери и окна: уведомление, если что-то осталось открытым или открылось без вас. Основа контроля доступа.",
+      "price": 45, "setup": 25, "todo": true },
+    { "id": "sensor_motion", "group": "sensors", "step": "security", "icon": "eye", "name": "Датчик движения",
+      "benefit": "Охрана пустого дома и автоматический свет в коридорах.",
+      "price": 55, "setup": 25, "todo": true },
+    { "id": "sensor_leak", "group": "sensors", "step": "security", "icon": "drop", "name": "Датчик протечки",
+      "benefit": "Под мойкой, стиральной машиной, у котла: сообщит о воде за секунды.",
+      "price": 45, "setup": 25, "todo": true },
+    { "id": "sensor_smoke", "group": "sensors", "step": "security", "icon": "flame", "name": "Датчик дыма",
+      "benefit": "Раннее предупреждение о задымлении — даже когда вас нет дома.",
+      "price": 70, "setup": 25, "todo": true },
+    { "id": "lock", "group": "locks", "step": "security", "icon": "lock", "name": "Электронный замок",
+      "benefit": "Открыть дверь гостю или курьеру с телефона, знать, заперта ли дверь.",
+      "price": 600, "setup": 150, "todo": true },
+    { "id": "valve", "group": "valves", "step": "security", "icon": "valve", "name": "Кран с электроприводом",
+      "benefit": "При протечке вода перекрывается сама — ущерба нет, даже если вы в отъезде.",
+      "price": 250, "setup": 80, "todo": true },
+
+    { "id": "sensor_temp", "group": "sensors", "step": "climate", "icon": "thermo", "name": "Датчик температуры",
+      "benefit": "Температура в каждой комнате и в котельной, уведомление о перегреве или холоде.",
+      "price": 40, "setup": 20, "todo": true },
+    { "id": "sensor_humidity", "group": "sensors", "step": "climate", "icon": "humidity", "name": "Датчик влажности",
+      "benefit": "Контроль влажности в ванной, спальне, подвале — против сырости и плесени.",
+      "price": 40, "setup": 20, "todo": true },
+    { "id": "thermostat", "group": "thermostats", "step": "climate", "icon": "fan", "name": "Терморегулятор",
+      "benefit": "Радиаторы и тёплые полы по расписанию: тепло, когда вы дома, экономия — когда нет.",
+      "price": 180, "setup": 60, "todo": true },
+    { "id": "ir", "group": "ir", "step": "climate", "icon": "tv", "name": "ИК-модуль (кондиционер, ТВ)",
+      "benefit": "Включить кондиционер по дороге домой, управлять телевизором и мультимедиа с телефона.",
+      "price": 70, "setup": 40, "todo": true },
+
+    { "id": "switch_light", "group": "switches", "step": "light", "icon": "bulb", "name": "Выключатель освещения",
+      "benefit": "Свет по расписанию, по датчику движения, сценой «Ночь» или кнопкой «Выключить всё».",
+      "price": 90, "setup": 40, "todo": true },
+    { "id": "switch_relay", "group": "switches", "step": "light", "icon": "switch", "name": "Реле / переключатель устройства",
+      "benefit": "Розетки, бойлер, насос, вентиляция — включение по расписанию и с телефона.",
+      "price": 70, "setup": 40, "todo": true },
+    { "id": "sensor_light", "group": "sensors", "step": "light", "icon": "sun", "name": "Датчик освещённости",
+      "benefit": "Уличный свет включится в сумерках, а дома — только когда темно.",
+      "price": 45, "setup": 20, "todo": true },
+
+    { "id": "camera", "group": "cameras", "step": "video", "icon": "camera", "name": "Видеокамера",
+      "benefit": "Вход, двор, парковка: снимки событий в приложении и в Telegram.",
+      "price": 250, "setup": 80, "todo": true },
+
+    { "id": "energy_meter", "group": "energy", "step": "extra", "icon": "bolt", "name": "Счётчик электроэнергии",
+      "benefit": "Сколько потребляет дом и отдельные линии: графики и предупреждения о перерасходе.",
+      "price": 220, "setup": 80, "todo": true },
+    { "id": "voice", "group": "voice", "step": "extra", "icon": "mic", "name": "Голосовой ассистент",
+      "benefit": "«Выключи свет в детской», «Сделай теплее» — управление голосом без телефона.",
+      "price": 300, "setup": 60, "todo": true },
+    { "id": "hmi", "group": "hmi", "step": "extra", "icon": "monitor", "name": "HMI-экран (настенная панель)",
+      "benefit": "Панель на стене: состояние всего дома и управление в одно касание для всей семьи.",
+      "price": 900, "setup": 200, "todo": true },
+    { "id": "curtains", "group": "curtains", "step": "extra", "icon": "blinds", "name": "Привод штор / жалюзи",
+      "benefit": "Шторы открываются утром и закрываются вечером сами, имитируют присутствие в отъезде.",
+      "price": 450, "setup": 120, "todo": true }
+  ],
+
+  "functions": [
+    { "id": "param_control", "name": "Контроль параметров", "description": "Температура, влажность, состояние дверей и доступа — всё под наблюдением.",
+      "packages": ["base", "optima", "maxi", "individual"], "price": 150, "todo": true },
+    { "id": "notify", "name": "Уведомления в приложение и Telegram", "description": "Тревоги и события приходят сразу, где бы вы ни были.",
+      "packages": ["base", "optima", "maxi", "individual"], "price": 150, "todo": true },
+    { "id": "web_control", "name": "Управление через веб-приложение", "description": "Весь дом в браузере телефона или компьютера.",
+      "packages": ["base", "optima", "maxi", "individual"], "price": 200, "todo": true },
+    { "id": "heating_control", "name": "Управление отоплением", "description": "Расписания и режимы «Дома», «Эконом», «Отпуск» для терморегуляторов.",
+      "packages": ["base", "optima", "maxi", "individual"], "requires": ["thermostats"], "price": 200, "todo": true },
+    { "id": "tg_control", "name": "Управление через Telegram", "description": "Команды и кнопки в боте: включить, выключить, узнать состояние.",
+      "packages": ["optima", "maxi", "individual"], "price": 200, "todo": true },
+    { "id": "camera_snapshots", "name": "Снимки камер в приложении и Telegram", "description": "Кадр с камеры по запросу и при тревоге.",
+      "packages": ["optima", "maxi", "individual"], "requires": ["cameras"], "price": 250, "todo": true },
+    { "id": "ir_control", "name": "Управление ТВ, мультимедиа и кондиционером", "description": "Пульт больше не нужен: всё с телефона и по сценариям.",
+      "packages": ["optima", "maxi", "individual"], "requires": ["ir"], "price": 150, "todo": true },
+    { "id": "lock_control", "name": "Управление замком", "description": "Открыть и закрыть дверь удалённо, журнал входа.",
+      "packages": ["optima", "maxi", "individual"], "requires": ["locks"], "price": 150, "todo": true },
+    { "id": "leak_control", "name": "Автоматическое перекрытие воды", "description": "Датчик протечки сам закрывает краны с электроприводом.",
+      "packages": ["optima", "maxi", "individual"], "requires": ["valves"], "price": 150, "todo": true },
+    { "id": "temp_analytics", "name": "Аналитика температурных режимов", "description": "Графики и отчёты по 8 датчикам температуры: где холодно, где перерасход тепла.",
+      "packages": ["maxi", "individual"], "requires": ["sensor_temp"], "price": 300, "todo": true },
+    { "id": "notify_analytics", "name": "Аналитика уведомлений", "description": "Статистика всех событий и тревог: что, где и как часто происходит.",
+      "packages": ["maxi", "individual"], "price": 250, "todo": true },
+    { "id": "energy_analytics", "name": "Аналитика энергопотребления", "description": "Потребление по дням и линиям, сравнение периодов, поиск «прожорливых» приборов.",
+      "packages": ["maxi", "individual"], "requires": ["energy"], "price": 300, "todo": true },
+    { "id": "voice_control", "name": "Голосовое управление", "description": "Сценарии и устройства — голосовыми командами.",
+      "packages": ["maxi", "individual"], "requires": ["voice"], "price": 250, "todo": true },
+    { "id": "hmi_control", "name": "Интерфейс на HMI-экране", "description": "Настройка панели под ваш дом: комнаты, сценарии, камеры.",
+      "packages": ["maxi", "individual"], "requires": ["hmi"], "price": 300, "todo": true },
+    { "id": "curtains_control", "name": "Управление шторами", "description": "Расписания, сценарии «Утро» и «Ночь», имитация присутствия.",
+      "packages": ["individual"], "requires": ["curtains"], "price": 200, "todo": true }
+  ],
+
+  "quizPresets": {
+    "Освещение": { "switch_light": 4, "sensor_motion": 2 },
+    "Отопление и климат": { "thermostat": 3, "sensor_temp": 3 },
+    "Видеонаблюдение": { "camera": 2 },
+    "Замок и доступ": { "sensor_door": 2, "lock": 1 },
+    "Защита от протечек": { "sensor_leak": 3, "valve": 1 },
+    "Шторы и ворота": { "curtains": 2 },
+    "Учёт энергии": { "energy_meter": 1 }
+  }
+}

@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref, computed } from 'vue';
+import { reactive, ref, computed, watch } from 'vue';
 import AppIcon from './AppIcon.vue';
 import LeadForm from './LeadForm.vue';
 import { trackGoal } from '../composables/useLead.js';
@@ -59,6 +59,25 @@ function toggleFeature(id) {
   if (i >= 0) answers.features.splice(i, 1);
   else answers.features.push(id);
 }
+
+// Ответы сохраняются в браузере: из конфигуратора можно вернуться к квизу, ничего не потеряв,
+// а конфигуратор берёт из них стартовый набор устройств.
+const QUIZ_STORAGE = 'myhome_quiz';
+try {
+  const saved = JSON.parse(localStorage.getItem(QUIZ_STORAGE) || 'null');
+  if (saved?.answers) {
+    Object.assign(answers, {
+      objectType: typeof saved.answers.objectType === 'string' ? saved.answers.objectType : '',
+      area: Number(saved.answers.area) || 100,
+      features: Array.isArray(saved.answers.features) ? saved.answers.features.filter((f) => typeof f === 'string') : [],
+      stage: typeof saved.answers.stage === 'string' ? saved.answers.stage : '',
+    });
+    if (Number.isInteger(saved.step)) step.value = Math.min(Math.max(saved.step, 0), total - 1);
+  }
+} catch { /* хранилище недоступно */ }
+watch([answers, step], () => {
+  try { localStorage.setItem(QUIZ_STORAGE, JSON.stringify({ answers, step: step.value })); } catch { /* нет хранилища */ }
+}, { deep: true });
 
 const quizPayload = computed(() => ({ quiz: { ...answers, features: [...answers.features] } }));
 </script>
@@ -159,6 +178,12 @@ const quizPayload = computed(() => ({ quiz: { ...answers, features: [...answers.
             <LeadForm type="quiz" :extra="quizPayload" submit-label="Получить расчёт стоимости" source="квиз" @success="finished = true" />
           </div>
         </Transition>
+
+        <a v-if="step >= 2" class="to-conf" href="/configurator/?from=quiz">
+          <AppIcon name="layers" :size="20" />
+          <span><b>Собрать подробную конфигурацию</b><small>Выберите устройства и функции — стоимость посчитается сразу. Ответы квиза сохранятся.</small></span>
+          <AppIcon name="arrow" :size="18" :stroke="2.2" />
+        </a>
 
         <div v-if="!finished" class="nav">
           <button v-if="step > 0" class="btn btn--ghost" @click="back">Назад</button>
@@ -384,6 +409,38 @@ h3 {
   margin-top: 10px;
   color: var(--dim);
   font-size: 14px;
+}
+
+.to-conf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px dashed rgba(255, 181, 71, 0.55);
+  background: rgba(255, 181, 71, 0.06);
+  transition: background 0.15s;
+}
+
+.to-conf:hover {
+  background: rgba(255, 181, 71, 0.12);
+}
+
+.to-conf > svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.to-conf span {
+  flex: 1;
+}
+
+.to-conf small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
 }
 
 .nav {

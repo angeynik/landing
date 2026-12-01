@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Конфигуратор умного дома — MyHome: соберите систему и узнайте стоимость</title>
+    <meta name="description" content="Соберите умный дом под себя: выберите пакет, устройства и функции и сразу увидите предварительную стоимость системы." />
+    <meta name="theme-color" content="#0b0f17" />
+    <script>
+      // Тема до загрузки приложения: 9:00–20:00 светлая, иначе тёмная (часы — как в src/utils/theme.js).
+      (function () {
+        var t;
+        try { t = sessionStorage.getItem('myhome_theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          var h = new Date().getHours();
+          t = h >= 9 && h < 20 ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/configurator/main.js"></script>
+  </body>
+</html>
